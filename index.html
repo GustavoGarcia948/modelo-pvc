@@ -1,16 +1,26 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Armado modelo PVC</title>
+<title>Armado modelo CPVC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head><body class="noche">
+<link rel="stylesheet" href="style.css"></head><body class="noche">
 <div class="wrap">
-<header><h1>Modelo didáctico de PVC</h1><div class="hr"><span>Instructivo de armado · tubos y conexiones de ½"</span></div></header>
+<!-- Barra superior del celular: paso anterior, título del paso, paso siguiente -->
+<div class="mbar"><button class="mb" id="mprev" aria-label="Paso anterior">←</button><div class="mt"><small id="mstep">Paso 1 de 4</small><b id="mttl">Torso</b></div><button class="mb" id="mnext" aria-label="Paso siguiente">→</button></div>
+<!-- Encabezado (solo computadora) -->
+<header><h1>Modelo didáctico de CPVC</h1><div class="hr"><span>Instructivo de armado · Tubos y conexiones de CPVC de ½"</span></div></header>
+<!-- Número y título del paso actual (solo computadora) -->
 <div class="head"><div class="num" id="num">1</div><h2 id="ttl">Torso<small id="sub"></small></h2></div>
-<div class="fig" id="fig"><canvas id="cv"></canvas><svg id="ov"></svg><div class="zbox"><button class="zb" id="zin" aria-label="Acercar">+</button><button class="zb" id="zout" aria-label="Alejar">−</button><button class="zb" id="zre" aria-label="Restablecer vista">⟲</button></div><div class="pad"><button class="zb" data-p="0,1" aria-label="Mover arriba">↑</button><button class="zb" data-p="1,0" aria-label="Mover a la izquierda">←</button><button class="zb" data-p="-1,0" aria-label="Mover a la derecha">→</button><button class="zb" data-p="0,-1" aria-label="Mover abajo">↓</button></div><div class="hint"><span class="m">1 dedo: girar · 2 dedos: zoom y mover</span><span class="d">Girar: arrastrar · Zoom: rueda o + − · Mover: flechas o W A S D</span></div></div>
+<!-- Zona principal: modelo 3D (izquierda) y lista de piezas (derecha / abajo en celular) -->
+<div class="stage"><div class="left"><!-- Modelo 3D. Encima: letrero de la pieza, botón "Ver armado" (celular), ⚙, zoom y flechas de mover -->
+<div class="fig" id="fig"><canvas id="cv"></canvas><svg id="ov"></svg><div class="cap" id="cap"></div><button class="play" id="play" aria-label="Ver armado"><span class="pi">▶</span><span class="pt">Ver armado</span></button><button class="mrep" id="mrep">↻ Ver armado</button><div class="zbox"><button class="zb gear" id="gear" aria-label="Opciones">⚙</button><button class="zb" id="zin" aria-label="Acercar">+</button><button class="zb" id="zout" aria-label="Alejar">−</button><button class="zb" id="zre" aria-label="Restablecer vista">⟲</button></div><div class="pad"><button class="zb" data-p="0,1" aria-label="Mover arriba">↑</button><button class="zb" data-p="1,0" aria-label="Mover a la izquierda">←</button><button class="zb" data-p="-1,0" aria-label="Mover a la derecha">→</button><button class="zb" data-p="0,-1" aria-label="Mover abajo">↓</button></div><div class="hint"><span class="m">1 dedo: girar · 2 dedos: zoom y mover</span><span class="d">Girar: arrastrar · Zoom: rueda o + − · Mover: flechas o W A S D</span></div></div>
+<!-- Pasos: anterior, números, siguiente (computadora) -->
 <div class="nav"><button id="prev" aria-label="Paso anterior">←</button><div class="dots" id="dots"></div><button id="next" aria-label="Paso siguiente">→</button></div>
-<div class="chips" id="chips"></div><p class="tip">Toca una pieza de la lista para marcarla en rojo en el modelo.</p>
+<!-- Opciones: repetir animación, modo (pares / una por una) y velocidad. En celular salen con ⚙ -->
+<div class="ctl"><button class="rep" id="replay">Ver armado otra vez</button><label class="spd">Armado <select id="mode"><option value="par" selected>En pares</option><option value="uno">Una por una</option></select></label><label class="spd">Velocidad <select id="spd"><option value="1.6">Lenta</option><option value="1" selected>Normal</option><option value=".6">Rápida</option></select></label></div>
+</div>
+<!-- Lista de piezas del paso. Tocar un renglón ilumina la pieza en rojo. En celular: un renglón deslizable -->
+<aside class="panel" id="panel"><div class="grab"></div><div class="ph" id="phd"><span id="ph">Piezas de este paso</span> <span class="pc" id="pcount"></span><span class="chev" id="chev">▲</span></div><div class="pbar"><button class="pa" id="pprev" aria-label="Pieza anterior">‹</button><div class="pnow" id="pnow"></div><button class="pa" id="pnext" aria-label="Pieza siguiente">›</button></div><div class="swh">‹ Desliza para ver las piezas ›</div><div class="ps">Toca una pieza para ubicarla en rojo</div><ol class="pl" id="pl"></ol></aside></div>
 </div>
 <script src="three.min.js"></script>
 <script src="script.js"></script>
